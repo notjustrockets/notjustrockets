@@ -58,6 +58,16 @@ function makeFrame(frame) {
   rect(159, 23, 3, 2, colors.stone);
   rect(153, 27, 3, 2, colors.stone);
 
+  line(112, 26, 137, 26, colors.rose);
+  line(115, 27, 134, 27, colors.gold);
+  line(112, 29, 137, 29, colors.panel);
+  rect(120, 22, 9, 11, colors.black);
+  rect(122, 23, 5, 9, colors.dark);
+  rect(171, 36, 6, 6, colors.red);
+  rect(173, 35, 3, 2, colors.peach);
+  rect(170, 38, 2, 2, colors.rose);
+  rect(176, 40, 2, 2, colors.peach);
+
   rect(21, 24, 24, 2, colors.purple);
   rect(27, 22, 15, 2, colors.purple);
   rect(124, 35, 25, 2, colors.purple);
