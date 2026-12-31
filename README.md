@@ -10,4 +10,3 @@
 - 🔭 **Currently working on:** Experimental hardware builds, CAD models, and simulation scripts
 - 🛠️ **Tools & Tech:** Fusion 360, ESP32 / Arduino, MATLAB, Python
 - 📫 **Reach out:** [LinkedIn](https://linkedin.com) | [Email](mailto:you@example.com)
-
