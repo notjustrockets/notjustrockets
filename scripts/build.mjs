@@ -84,14 +84,14 @@ function makeFrame(frame) {
   rect(35, 69, 2, 5, colors.stone);
   if (frame < 17) {
     const rocketY = 57 - Math.max(0, frame - 1) * 3;
-    rect(20, rocketY, 5, 11, colors.pale);
-    rect(21, rocketY - 2, 3, 2, colors.cream);
-    rect(21, rocketY + 3, 3, 3, colors.blue);
+    rect(20, rocketY, 6, 12, colors.pale);
+    rect(21, rocketY - 2, 4, 2, colors.cream);
+    rect(21, rocketY + 3, 4, 3, colors.blue);
     rect(18, rocketY + 8, 2, 3, colors.rose);
-    rect(25, rocketY + 8, 2, 3, colors.rose);
+    rect(26, rocketY + 8, 2, 3, colors.rose);
     if (frame < 13) {
-      rect(22, rocketY + 11, 2, 2 + frame % 2, colors.gold);
-      rect(21, rocketY + 13, 4, 2, colors.rose);
+      rect(22, rocketY + 12, 2, 2 + frame % 2, colors.gold);
+      rect(21, rocketY + 14, 4, 2, colors.rose);
     }
   }
 
@@ -176,12 +176,16 @@ function makeFrame(frame) {
   rect(156, 84, 17, 8, colors.roof);
   rect(161, 81, 6, 3, colors.skin);
 
+  rect(81, 30, 7, 7, colors.blue);
+  rect(81, 32, 2, 2, colors.board);
+  rect(85, 34, 2, 2, colors.board);
+
   const angle = (frame / frameCount) * Math.PI * 2;
   const sx = Math.round(84 + 8 * Math.cos(angle));
   const sy = Math.round(33 + 6 * Math.sin(angle));
-  rect(sx, sy, 4, 2, colors.gold);
-  rect(sx - 3, sy, 3, 2, colors.panel);
-  rect(sx + 4, sy, 3, 2, colors.panel);
+  rect(sx, sy, 5, 3, colors.gold);
+  rect(sx - 4, sy, 4, 3, colors.panel);
+  rect(sx + 5, sy, 4, 3, colors.panel);
 
   return pixels;
 }

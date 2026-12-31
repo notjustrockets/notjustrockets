@@ -80,7 +80,7 @@
     .craft-cross { animation: craft-cross 38s linear 5s infinite; }
     .solar-left { animation: panel-tick 5s ease-in-out infinite alternate; transform-origin: right center; }
     .solar-right { animation: panel-tick 5s ease-in-out -2.5s infinite alternate; transform-origin: left center; }
-    .rocket { animation: rocket-flight 13s ease-in infinite; }
+    .rocket { animation: rocket-flight 13s ease-in infinite; transform-box: view-box; transform-origin: 107px 258px; }
     .exhaust { animation: exhaust-flicker .22s steps(2, end) infinite alternate; transform-origin: center top; }
     .shooting-star { animation: shooting-star 11s ease-in 2.5s infinite; }
     .telescope { animation: telescope-track 10s ease-in-out infinite alternate; transform-origin: 89% 63%; }
@@ -150,12 +150,12 @@
       91% { opacity: .85; }
       96%, 100% { transform: translateX(1040px); opacity: 0; }
     }
-    @keyframes satellite-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes satellite-orbit { from { transform: rotate(0deg) scale(1.07); } to { transform: rotate(360deg) scale(1.07); } }
     @keyframes panel-tick { to { transform: rotate(5deg); } }
     @keyframes rocket-flight {
-      0%, 5% { transform: translateY(0); opacity: 1; }
-      60% { transform: translateY(-138px); opacity: 1; }
-      76%, 100% { transform: translateY(-190px); opacity: 0; }
+      0%, 5% { transform: translateY(0) scale(1.1); opacity: 1; }
+      60% { transform: translateY(-138px) scale(1.1); opacity: 1; }
+      76%, 100% { transform: translateY(-190px) scale(1.1); opacity: 0; }
     }
     @keyframes exhaust-flicker { from { transform: scaleY(.68); opacity: .65; } to { transform: scaleY(1.08); opacity: 1; } }
     @keyframes shooting-star {
@@ -194,15 +194,15 @@
 <body>
   <main class="page">
     <header>
-      <div class="eyebrow">Anu Sri A · aerospace · design · simulation · electronics</div>
+      <div class="eyebrow">Anu Sri A · aerospace engineering student · studying rocket science</div>
       <h1>A Little Universe of Interests</h1>
-      <p class="intro">Orbits, CAD, MATLAB, avionics, IoT, and space exploration—side by side.</p>
+      <p class="intro">Orbits, CAD, MATLAB, avionics, IoT, and interplanetary exploration—side by side.</p>
     </header>
 
     <section class="stage" id="stage" aria-label="Interactive pixel-art universe of aerospace, design, simulation, and electronics">
       <svg class="scene pixel" viewBox="0 0 960 540" role="img" aria-labelledby="scene-title scene-description" xmlns="http://www.w3.org/2000/svg">
         <title id="scene-title">A Little Universe of Interests</title>
-        <desc id="scene-description">A student explores a pixel-art universe with a small rocket, satellites tracing Earth orbits, the Moon and Mars, a black hole, CAD design, MATLAB simulation, avionics, and IoT electronics.</desc>
+        <desc id="scene-description">An aerospace engineering student studying rocket science explores a pixel-art universe with a rocket, satellites tracing Earth orbits, interplanetary exploration, black-hole science, CAD design, MATLAB simulation, avionics, and IoT electronics.</desc>
         <defs>
           <linearGradient id="sky" x2="0" y2="1">
             <stop stop-color="#11142d"/>
@@ -271,14 +271,14 @@
           <path d="M35 4h13" stroke="#a7cbd1" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>
         </g>
 
-        <circle cx="742" cy="220" r="16" fill="#527ead"/>
-        <path d="M726 220a16 16 0 0 0 27 11c-8 1-13-2-15-8-3-5-7-6-12-3z" fill="#6eb28d"/>
+        <circle cx="742" cy="220" r="17" fill="#527ead"/>
+        <path d="M725 220a17 17 0 0 0 29 12c-8 1-14-2-16-8-3-5-8-7-13-4z" fill="#6eb28d"/>
         <path d="M725 220h34" stroke="#91a8cf" stroke-width="1" stroke-dasharray="2 4"/>
         <g class="orbit-dot">
           <circle cx="797" cy="220" r="3" fill="#d9c5a0"/>
           <circle cx="797" cy="220" r="5" fill="none" stroke="#c6b1bf" stroke-width="1"/>
         </g>
-        <ellipse cx="742" cy="220" rx="55" ry="14" fill="none" stroke="#8384b8" stroke-width="1" stroke-dasharray="3 5" opacity=".62"/>
+        <ellipse cx="742" cy="220" rx="56" ry="15" fill="none" stroke="#8384b8" stroke-width="1" stroke-dasharray="3 5" opacity=".62"/>
 
         <g class="satellite">
           <g class="solar-left">
@@ -572,11 +572,11 @@
           <circle class="hotspot-target" cx="207" cy="326" r="16"/>
           <circle class="hotspot-ring" cx="207" cy="326" r="7"/><text class="hotspot-mark" x="207" y="329">+</text>
         </g>
-        <g class="hotspot" tabindex="0" role="button" aria-label="Explore orbit and rocket trajectory interests" data-message="I'm interested in Earth orbits, satellites, and rocket trajectories, as well as journeys toward the Moon and Mars.">
+        <g class="hotspot" tabindex="0" role="button" aria-label="Explore orbit and rocket trajectory interests" data-message="I'm interested in Earth orbits, satellites, rocket trajectories, and interplanetary exploration.">
           <circle class="hotspot-target" cx="778" cy="244" r="16"/>
           <circle class="hotspot-ring" cx="778" cy="244" r="7"/><text class="hotspot-mark" x="778" y="247">+</text>
         </g>
-        <g class="hotspot" tabindex="0" role="button" aria-label="Explore space science interests" data-message="Space also means planetary exploration and the mysteries of black holes—there's always more to wonder about.">
+        <g class="hotspot" tabindex="0" role="button" aria-label="Explore interplanetary and black-hole science interests" data-message="I'm curious about interplanetary exploration and the physics and mysteries of black holes.">
           <circle class="hotspot-target" cx="646" cy="125" r="16"/>
           <circle class="hotspot-ring" cx="646" cy="125" r="7"/><text class="hotspot-mark" x="646" y="128">+</text>
         </g>
