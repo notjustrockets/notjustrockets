@@ -1,16 +1,13 @@
-## Hi there 👋
+<!-- Moving Wave Banner -->
+![Header](https://vercel.app👋&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=IoT,%20CAD,%20a%20bit%20of%20code%20%26%20projects&descAlignY=62&descSize=20)
 
-<!--
-**notjustrockets/notjustrockets** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<!-- Animated Typing Text -->
+<p align="center">
+  <img src="https://demolab.com" alt="Typing SVG" />
+</p>
 
-Here are some ideas to get you started:
+### About Me
+- 🔭 **Currently working on:** Experimental hardware builds, CAD models, and simulation scripts
+- 🛠️ **Tools & Tech:** Fusion 360, ESP32 / Arduino, MATLAB, Python
+- 📫 **Reach out:** [LinkedIn](https://linkedin.com) | [Email](mailto:you@example.com)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
