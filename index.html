@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111329">
-  <meta name="description" content="A tiny animated universe for aerospace, CAD, electronics, IoT, and simulation.">
-  <title>A Little Universe of an Aerospace Engineer</title>
+  <meta name="description" content="A miniature design-and-electronics workshop for CAD mechanisms, IoT experiments, robotics, and aerospace.">
+  <title>A Little Universe of Things I Build</title>
   <style>
     :root {
       color-scheme: dark;
@@ -95,12 +95,55 @@
     .person-blink { animation: blink 5.8s steps(1, end) infinite; }
     .person-look { animation: look-up 9s ease-in-out infinite; transform-origin: center; }
     .orbit-dot { animation: orbit 15s linear infinite; transform-box: view-box; transform-origin: 742px 220px; }
+    .launch-study { transform-box: view-box; transform-origin: 110px 390px; transform: scale(.78); }
     .hotspot { cursor: pointer; }
     .hotspot:focus { outline: none; }
     .hotspot:focus .hotspot-ring,
     .hotspot:hover .hotspot-ring { stroke: #fff1bb; stroke-width: 2; }
     .hotspot-ring { fill: #17162cdd; stroke: #aaa9db; stroke-width: 1; }
     .hotspot-mark { fill: #fff1bb; font: bold 10px ui-monospace, monospace; text-anchor: middle; }
+
+    .workbench-dialog {
+      width: min(820px, calc(100% - 28px));
+      max-width: 820px;
+      max-height: min(720px, calc(100% - 28px));
+      padding: 0;
+      overflow: auto;
+      border: 1px solid #716b91;
+      border-radius: 9px;
+      background: #17182c;
+      color: #e4e1f5;
+      box-shadow: 0 24px 100px #050611cc;
+    }
+
+    .workbench-dialog::backdrop { background: #090a18cc; backdrop-filter: blur(4px); }
+    .workbench-content { padding: clamp(16px, 4vw, 28px); }
+    .workbench-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .workbench-kicker { margin: 0 0 7px; color: #aab6ed; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .workbench-title { margin: 0; color: #f1eafa; font: 500 clamp(22px, 4vw, 32px) Georgia, "Times New Roman", serif; }
+    .workbench-intro { margin: 8px 0 18px; color: #b9b9d3; font-size: 12px; line-height: 1.7; }
+    .workbench-close { flex: 0 0 auto; }
+    .project-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .project-tabs [role="tab"] { min-height: 34px; border-color: #575371; color: #c7c5dc; }
+    .project-tabs [role="tab"][aria-selected="true"] { border-color: #d4c496; background: #39344b; color: #fff0ce; }
+    .project-screen {
+      overflow: hidden;
+      border: 1px solid #555374;
+      border-radius: 6px;
+      background: #101529;
+      box-shadow: inset 0 0 35px #080b19;
+    }
+    .project-screen svg { display: block; width: 100%; height: auto; }
+    .project-copy { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; margin: 11px 2px 0; color: #b9b9d3; font-size: 11px; line-height: 1.65; }
+    .project-copy strong { color: #f0dfb2; font-weight: 500; }
+    .project-note { margin: 15px 2px 0; color: #8587a6; font-size: 10px; line-height: 1.7; }
+    .cad-part { animation: cad-float 3.2s ease-in-out infinite alternate; }
+    .cad-part-delay { animation: cad-float 3.2s ease-in-out -1.6s infinite alternate; }
+    .cad-payload { animation: payload-release 5s ease-in-out infinite; transform-box: view-box; }
+    .iot-pulse { animation: signal-flow 2s linear infinite; }
+    .iot-pulse-delay { animation: signal-flow 2s linear -1s infinite; }
+    .iot-led { animation: sensor-blink 1.4s steps(2, end) infinite; }
+    .study-axis { stroke: #8a8bad; stroke-width: 1; stroke-dasharray: 3 5; }
 
     .scene-controls {
       position: absolute;
@@ -173,6 +216,12 @@
     @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes robot-reach { from { transform: rotate(-4deg); } to { transform: rotate(7deg); } }
     @keyframes rover-roll { from { transform: translateX(0); } to { transform: translateX(23px); } }
+    @keyframes cad-float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+    @keyframes payload-release {
+      0%, 34% { transform: translateY(0); opacity: 1; }
+      48% { transform: translateY(9px); opacity: 1; }
+      72%, 100% { transform: translateY(36px); opacity: .38; }
+    }
 
     @media (max-width: 600px) {
       .page { padding-top: 28px; }
@@ -180,6 +229,8 @@
       .scene-controls { right: 7px; bottom: 7px; }
       button { min-height: 32px; padding: 6px 8px; font-size: 10px; }
       .caption { min-height: 64px; font-size: 11px; }
+      .workbench-header { align-items: center; }
+      .project-copy { font-size: 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -193,15 +244,15 @@
 <body>
   <main class="page">
     <header>
-      <div class="eyebrow">Anu Sri A · A little aerospace universe</div>
-      <h1>A Little Universe of an Aerospace Engineer</h1>
-      <p class="intro">A tiny night at the intersection of flight, design, electronics, and curiosity.</p>
+      <div class="eyebrow">Anu Sri A · aerospace, IoT & CAD maker</div>
+      <h1>A Little Universe of Things I Build</h1>
+      <p class="intro">A small workshop for sensor experiments, mechanisms, and the occasional trip to orbit.</p>
     </header>
 
     <section class="stage" id="stage" aria-label="Interactive pixel-art aerospace workshop beneath a starry sky">
       <svg class="scene pixel" viewBox="0 0 960 540" role="img" aria-labelledby="scene-title scene-description" xmlns="http://www.w3.org/2000/svg">
-        <title id="scene-title">A Little Universe of an Aerospace Engineer</title>
-        <desc id="scene-description">A girl works at a warm observatory desk, surrounded by a rocket launch, an orbiting satellite, CAD and thermal simulation displays, and a blinking ESP32 circuit.</desc>
+        <title id="scene-title">A Little Universe of Things I Build</title>
+        <desc id="scene-description">A girl works at a warm design-and-electronics workshop with an ESP32 sensor board, animated CAD designs, a payload release mechanism, a thermal simulation, and a small rocket launch in the background.</desc>
         <defs>
           <linearGradient id="sky" x2="0" y2="1">
             <stop stop-color="#11142d"/>
@@ -321,7 +372,7 @@
           <path d="M38 321h70v9H38z" fill="#29283e"/>
         </g>
 
-        <g>
+        <g class="launch-study">
           <path d="M82 382V273h13v-17h10v17h14v109" fill="none" stroke="#9591aa" stroke-width="6"/>
           <path d="M70 382h75v7H70z" fill="#69657f"/>
           <path d="M115 382V298h13v84M72 337l28 45m43-68-31 36" fill="none" stroke="#77738d" stroke-width="3"/>
@@ -342,7 +393,7 @@
             </g>
           </g>
           <path d="M60 392h115v6H60zm18 7v11m68-11v11" stroke="#807a98" stroke-width="3"/>
-          <text x="66" y="422" fill="#b9b4d0" font-size="9" letter-spacing="1">FLIGHT TEST · 01</text>
+          <text x="66" y="422" fill="#b9b4d0" font-size="9" letter-spacing="1">MODEL LAUNCH</text>
         </g>
 
         <g>
@@ -448,7 +499,7 @@
           </g>
           <path d="M590 361h44m-39 4h30" stroke="#e0be9c" stroke-width="1" opacity=".8"/>
           <path d="M583 314v57" stroke="#8ba5be" stroke-width="1" stroke-dasharray="2 3"/>
-          <text x="532" y="296" fill="#e5d7ca" font-size="9" letter-spacing="1">FUSION 360 · CAD</text>
+          <text x="532" y="296" fill="#e5d7ca" font-size="9" letter-spacing="1">CAD · MECHANISM STUDY</text>
           <path d="M577 380v9m18 0h-36" stroke="#92869c" stroke-width="4"/>
         </g>
 
@@ -551,13 +602,13 @@
           <path d="M914 495h36" stroke="#a494ad" stroke-width="3"/>
         </g>
 
-        <g class="hotspot" tabindex="0" role="button" aria-label="CAD workstation details" data-message="Fusion 360: a little spacecraft model turns beside its engineering sketch.">
+        <g class="hotspot" tabindex="0" role="button" aria-label="Open animated CAD and IoT project studies" aria-haspopup="dialog" aria-controls="project-showcase" data-showcase-open>
           <circle class="hotspot-ring" cx="630" cy="303" r="11"/><text class="hotspot-mark" x="630" y="307">i</text>
         </g>
-        <g class="hotspot" tabindex="0" role="button" aria-label="Thermal simulation details" data-message="Thermal protection research: the re-entry vehicle’s simulated heat map updates as sensor readings change.">
+        <g class="hotspot" tabindex="0" role="button" aria-label="Thermal simulation details" data-message="One research corner: the re-entry heat map updates as temperature-sensor readings change.">
           <circle class="hotspot-ring" cx="800" cy="302" r="11"/><text class="hotspot-mark" x="800" y="306">i</text>
         </g>
-        <g class="hotspot" tabindex="0" role="button" aria-label="Launch and satellite details" data-message="A model rocket lifts off beneath the same orbit traced by the small solar-powered satellite.">
+        <g class="hotspot" tabindex="0" role="button" aria-label="Launch and satellite details" data-message="A little rocket and satellite share the sky; the rest of the workshop is full of mechanisms and electronics.">
           <circle class="hotspot-ring" cx="145" cy="276" r="11"/><text class="hotspot-mark" x="145" y="280">i</text>
         </g>
 
@@ -566,6 +617,210 @@
       </svg>
       <div class="scene-controls"><button id="pause" type="button" aria-pressed="false">Pause scene</button></div>
     </section>
+    <dialog class="workbench-dialog" id="project-showcase" aria-labelledby="workbench-title">
+      <div class="workbench-content">
+        <div class="workbench-header">
+          <div>
+            <p class="workbench-kicker">A few things on the workbench</p>
+            <h2 class="workbench-title" id="workbench-title">Little project studies</h2>
+          </div>
+          <button class="workbench-close" id="close-showcase" type="button" aria-label="Close project studies">Close</button>
+        </div>
+        <p class="workbench-intro">CAD ideas and electronics experiments, turned into tiny animated sketches.</p>
+
+        <div class="project-tabs" role="tablist" aria-label="Project studies">
+          <button id="tab-payload" type="button" role="tab" aria-selected="true" aria-controls="study-payload">Payload release</button>
+          <button id="tab-iot" type="button" role="tab" aria-selected="false" aria-controls="study-iot" tabindex="-1">IoT sensor node</button>
+          <button id="tab-components" type="button" role="tab" aria-selected="false" aria-controls="study-components" tabindex="-1">CAD components</button>
+        </div>
+
+        <section class="project-study" id="study-payload" role="tabpanel" aria-labelledby="tab-payload" tabindex="0">
+          <div class="project-screen">
+            <svg viewBox="0 0 720 290" role="img" aria-labelledby="payload-title payload-description" xmlns="http://www.w3.org/2000/svg">
+              <title id="payload-title">Animated CAD sketch of a payload release mechanism</title>
+              <desc id="payload-description">A miniature payload housing stays on a guide rail while a servo latch opens and the payload gently drops, illustrating a mechanism design study.</desc>
+              <defs>
+                <pattern id="cad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20" fill="none" stroke="#34405b" stroke-width="1"/>
+                  <circle cx="1" cy="1" r="1" fill="#697794"/>
+                </pattern>
+                <linearGradient id="payload-light" x2="1" y2="1">
+                  <stop stop-color="#83b8bf"/><stop offset="1" stop-color="#577c92"/>
+                </linearGradient>
+              </defs>
+              <rect width="720" height="290" fill="#141b30"/>
+              <rect x="0" y="0" width="720" height="290" fill="url(#cad-grid)" opacity=".62"/>
+              <path d="M18 24h684v31H18z" fill="#202840"/>
+              <circle cx="31" cy="39" r="4" fill="#d28d9a"/>
+              <circle cx="45" cy="39" r="4" fill="#e9c892"/>
+              <circle cx="59" cy="39" r="4" fill="#8ed9cc"/>
+              <text x="82" y="42" fill="#dce0ef" font-size="11" letter-spacing="1.4">CAD STUDIO / RELEASE MECHANISM</text>
+              <text x="34" y="78" fill="#e8dfd5" font-size="10" letter-spacing="1">PAYLOAD RETENTION · DESIGN STUDY</text>
+              <path d="M46 197h390m-390 10h390" fill="none" stroke="#7890b1" stroke-width="5"/>
+              <path d="M57 191v26m371-26v26" stroke="#a08fac" stroke-width="3"/>
+              <path d="M82 207h340" class="study-axis"/>
+              <path d="M84 229v22m338-22v22m-338-5h338" fill="none" stroke="#576582" stroke-width="1"/>
+              <path d="M96 244h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15m14 0h15" stroke="#d1b984" stroke-width="2"/>
+
+              <g class="cad-part">
+                <path d="M214 121h92v13h-92z" fill="#c4b5c4"/>
+                <path d="M224 134h12v22h-12zm61 0h12v22h-12z" fill="#7989aa"/>
+                <path d="M214 155h92v7h-92z" fill="#b5a8bc"/>
+                <path d="M243 113h37v8h-37z" fill="#d9c2ae"/>
+                <path d="M252 101h19v12h-19z" fill="#8da7bf"/>
+                <circle cx="261" cy="107" r="4" fill="#e5d9bc"/>
+              </g>
+              <g class="cad-part-delay">
+                <path d="M298 158l39 14-5 12-39-14z" fill="#d2b47f"/>
+                <circle cx="331" cy="174" r="10" fill="#7a839e"/>
+                <circle cx="331" cy="174" r="4" fill="#d9c7a8"/>
+                <path d="M337 173h27v6h-27z" fill="#93a8ba"/>
+                <path d="M360 167l12 8-12 8z" fill="#d4b48a"/>
+              </g>
+              <g class="cad-payload">
+                <path d="M236 167h45v43h-45z" fill="url(#payload-light)" stroke="#d0d7e5" stroke-width="2"/>
+                <path d="M244 158h29v9h-29z" fill="#ccd0db"/>
+                <path d="M240 210l-9 11h9zm37 0 9 11h-9z" fill="#d08c91"/>
+                <path d="M246 180h25m-25 7h25m-25 7h25" stroke="#d3e0e3" stroke-width="1.5"/>
+                <path d="M253 199h11v5h-11z" fill="#e5c587"/>
+              </g>
+
+              <path d="M162 121h42v2h-42m2-3v18m38-18v18" fill="none" stroke="#a5a9c2" stroke-width="1"/>
+              <path d="M161 116l4 6-4 6m44-12-4 6 4 6" fill="none" stroke="#a5a9c2" stroke-width="1"/>
+              <text x="111" y="113" fill="#b5bbd2" font-size="9">rail mount</text>
+              <path d="M351 118l-15 34" fill="none" stroke="#d1b984" stroke-width="1"/>
+              <text x="352" y="114" fill="#e8d3a6" font-size="9">servo latch</text>
+              <path d="M307 224l-20-17" fill="none" stroke="#92c8d0" stroke-width="1"/>
+              <text x="307" y="233" fill="#b9d8da" font-size="9">payload</text>
+              <path d="M421 179h24m-12-12v24" stroke="#e2c48f" stroke-width="1"/>
+              <text x="458" y="175" fill="#ded8ea" font-size="9">RETENTION</text>
+              <text x="458" y="191" fill="#e5c587" font-size="9">RELEASE</text>
+
+              <path d="M511 86v161" stroke="#49536d" stroke-width="1"/>
+              <text x="532" y="105" fill="#aab6ed" font-size="9" letter-spacing="1">SEQUENCE</text>
+              <text x="532" y="132" fill="#e8dfd5" font-size="10">01 · hold</text>
+              <text x="532" y="154" fill="#e8dfd5" font-size="10">02 · unlatch</text>
+              <text x="532" y="176" fill="#e8dfd5" font-size="10">03 · release</text>
+              <path d="M532 195h142" stroke="#35415b" stroke-width="5"/>
+              <path d="M532 195h94" stroke="#86c9b7" stroke-width="5"/>
+              <circle cx="626" cy="195" r="5" fill="#f0d69c"/>
+              <text x="532" y="224" fill="#aeb5cc" font-size="9">ANIMATED CONCEPT</text>
+              <text x="532" y="240" fill="#aeb5cc" font-size="9">Fusion 360 · mechanisms</text>
+              <text x="34" y="272" fill="#7885a1" font-size="8" letter-spacing="1">ASSEMBLY VIEW · SIMPLIFIED GEOMETRY · NOT A FABRICATION DRAWING</text>
+            </svg>
+          </div>
+          <p class="project-copy"><strong>Payload release mechanism</strong><span>Rail · servo latch · release sequence</span></p>
+        </section>
+
+        <section class="project-study" id="study-iot" role="tabpanel" aria-labelledby="tab-iot" tabindex="0" hidden>
+          <div class="project-screen">
+            <svg viewBox="0 0 720 290" role="img" aria-labelledby="iot-title iot-description" xmlns="http://www.w3.org/2000/svg">
+              <title id="iot-title">Animated ESP32 IoT sensor project study</title>
+              <desc id="iot-description">An ESP32 board connects by pulsing wires to small sensor modules while the live values update on a monitoring display.</desc>
+              <defs>
+                <pattern id="iot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0V24" fill="none" stroke="#2d3c52" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="720" height="290" fill="#131b30"/>
+              <rect width="720" height="290" fill="url(#iot-grid)"/>
+              <path d="M18 24h684v31H18z" fill="#202840"/>
+              <circle cx="31" cy="39" r="4" fill="#d28d9a"/>
+              <circle cx="45" cy="39" r="4" fill="#e9c892"/>
+              <circle cx="59" cy="39" r="4" fill="#8ed9cc"/>
+              <text x="82" y="42" fill="#dce0ef" font-size="11" letter-spacing="1.4">IOT LAB / LIVE SENSOR STUDY</text>
+              <text x="34" y="79" fill="#e8dfd5" font-size="10" letter-spacing="1">ESP32 / ARDUINO · SIGNAL PATHS</text>
+              <path d="M225 156h77m-77 0v-44h115m-115 44v42h115m0-86h87v86h-87m-87-42h142v-42h82" fill="none" stroke="#547d83" stroke-width="2"/>
+              <path class="iot-pulse" d="M225 156h77m-77 0v-44h115m-115 44v42h115m0-86h87v86h-87m-87-42h142v-42h82" fill="none" stroke="#e3d397" stroke-width="3" stroke-dasharray="3 25"/>
+              <path class="iot-pulse-delay" d="M225 156h77m-77 0v-44h115m-115 44v42h115m0-86h87v86h-87m-87-42h142v-42h82" fill="none" stroke="#91dbd0" stroke-width="2" stroke-dasharray="2 40"/>
+
+              <path d="M91 111h126v91H91z" fill="#283b48" stroke="#8eb2b2" stroke-width="2"/>
+              <path d="M102 123h104v67H102z" fill="#22304a"/>
+              <path d="M109 132h17v35h-17z" fill="#62808d"/>
+              <path d="M112 135h11v4h-11zm0 8h11v4h-11zm0 8h11v4h-11zm0 8h11v4h-11z" fill="#a6c1c8"/>
+              <path d="M139 128h14v12h-14zm21 0h14v12h-14zm22 0h14v12h-14z" fill="#d1b37f"/>
+              <path d="M142 147h13v17h-13zm22 0h13v17h-13zm22 0h13v17h-13z" fill="#71839c"/>
+              <circle class="iot-led" cx="137" cy="178" r="3" fill="#9cf0bf"/>
+              <circle class="iot-led" cx="151" cy="178" r="3" fill="#f2d48a"/>
+              <text x="120" y="218" fill="#d5d7e3" font-size="9">ESP32 NODE</text>
+
+              <path d="M316 94h78v37h-78z" fill="#35415d" stroke="#8895ad" stroke-width="2"/>
+              <path d="M324 101h62v23h-62z" fill="#18243a"/>
+              <path d="M330 117h9v-8h9v5h8v-10h9v13h9" fill="none" stroke="#8ed9cc" stroke-width="2"/>
+              <text x="321" y="149" fill="#b9c8d3" font-size="8">TEMP / HUMIDITY</text>
+              <path d="M316 178h78v37h-78z" fill="#35415d" stroke="#8895ad" stroke-width="2"/>
+              <path d="M324 185h62v23h-62z" fill="#18243a"/>
+              <path d="M330 201h8v-7h10v4h8v-11h9v14h8" fill="none" stroke="#e4c58f" stroke-width="2"/>
+              <text x="321" y="233" fill="#b9c8d3" font-size="8">LIGHT / DISTANCE</text>
+
+              <path d="M477 90h183v132H477z" fill="#232b43" stroke="#787e9b" stroke-width="2"/>
+              <path d="M488 101h161v107H488z" fill="#121c30"/>
+              <text x="501" y="119" fill="#aab6ed" font-size="9" letter-spacing="1">TELEMETRY</text>
+              <path d="M501 170h137m-137-16h137m-137-16h137" stroke="#34425d" stroke-width="1" stroke-dasharray="2 4"/>
+              <path d="M502 165l17-5 15 2 17-17 15 5 17-10 16 6 17-12 22 3" fill="none" stroke="#8ed9cc" stroke-width="2"/>
+              <circle class="iot-led" cx="603" cy="140" r="3" fill="#f0d69c"/>
+              <text x="501" y="188" fill="#b8c8d3" font-size="8">TEMP 24.8 C</text>
+              <text x="572" y="188" fill="#b8c8d3" font-size="8">LINK OK</text>
+              <text x="34" y="272" fill="#7885a1" font-size="8" letter-spacing="1">ILLUSTRATIVE SENSOR NODE · PULSING WIRES · SAMPLE READINGS</text>
+            </svg>
+          </div>
+          <p class="project-copy"><strong>IoT sensor node</strong><span>ESP32 / Arduino · sensor signals · live telemetry</span></p>
+        </section>
+
+        <section class="project-study" id="study-components" role="tabpanel" aria-labelledby="tab-components" tabindex="0" hidden>
+          <div class="project-screen">
+            <svg viewBox="0 0 720 290" role="img" aria-labelledby="components-title components-description" xmlns="http://www.w3.org/2000/svg">
+              <title id="components-title">Animated mechanical CAD component study</title>
+              <desc id="components-description">A small mechanical assembly separates into a base plate, a guide, and fasteners, with simple dimensions and a rotating model view.</desc>
+              <defs>
+                <pattern id="component-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20" fill="none" stroke="#34405b" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="720" height="290" fill="#141a30"/>
+              <rect width="720" height="290" fill="url(#component-grid)" opacity=".65"/>
+              <path d="M18 24h684v31H18z" fill="#202840"/>
+              <circle cx="31" cy="39" r="4" fill="#d28d9a"/>
+              <circle cx="45" cy="39" r="4" fill="#e9c892"/>
+              <circle cx="59" cy="39" r="4" fill="#8ed9cc"/>
+              <text x="82" y="42" fill="#dce0ef" font-size="11" letter-spacing="1.4">CAD STUDIO / COMPONENT LAYOUT</text>
+              <text x="34" y="79" fill="#e8dfd5" font-size="10" letter-spacing="1">MECHANICAL PARTS · EXPLODED VIEW</text>
+              <path d="M82 228h364M92 239h344" class="study-axis"/>
+              <g class="cad-part">
+                <path d="M159 181h178v28H159z" fill="#6d88aa" stroke="#c5d0df" stroke-width="2"/>
+                <path d="M173 188h20v13h-20zm128 0h20v13h-20z" fill="#29334c"/>
+                <path d="M196 176h108v5H196z" fill="#a5b6cb"/>
+                <path d="M217 151h67v25h-67z" fill="#8ea7b9" stroke="#d3d5de" stroke-width="2"/>
+                <path d="M225 157h51v13h-51z" fill="#27354a"/>
+                <path d="M241 142h18v9h-18z" fill="#d5b782"/>
+              </g>
+              <g class="cad-part-delay">
+                <path d="M219 107h12v25h-12zm52 0h12v25h-12z" fill="#b2a7bb"/>
+                <circle cx="225" cy="104" r="6" fill="#e0c48f"/>
+                <circle cx="277" cy="104" r="6" fill="#e0c48f"/>
+                <path d="M212 101h26m26 0h26" stroke="#a2b1cb" stroke-width="2"/>
+              </g>
+              <path d="M164 220v18m168-18v18m-168 0h168" fill="none" stroke="#b4a9c4" stroke-width="1"/>
+              <path d="M159 235l5 3-5 3m178-6-5 3 5 3" fill="none" stroke="#b4a9c4" stroke-width="1"/>
+              <text x="225" y="254" fill="#c1c6d8" font-size="9">BASE PLATE · DIMENSION STUDY</text>
+              <path d="M390 100v132" stroke="#48516c" stroke-width="1"/>
+              <text x="415" y="116" fill="#aab6ed" font-size="9" letter-spacing="1">MODEL NOTES</text>
+              <path d="M415 130h205m-205 8h177m-177 8h191" stroke="#90a1bd" stroke-width="2"/>
+              <text x="415" y="176" fill="#e8dfd5" font-size="10">01 · mount geometry</text>
+              <text x="415" y="196" fill="#e8dfd5" font-size="10">02 · guide alignment</text>
+              <text x="415" y="216" fill="#e8dfd5" font-size="10">03 · fit &amp; clearance</text>
+              <circle cx="642" cy="171" r="25" fill="none" stroke="#7586a6" stroke-width="1" stroke-dasharray="3 4"/>
+              <path d="M642 153l14 18-14 18-14-18z" fill="#788fae" stroke="#ccd3df" stroke-width="2"/>
+              <path d="M642 153v36m-14-18h28" stroke="#d3d8e5" stroke-width="1"/>
+              <text x="34" y="272" fill="#7885a1" font-size="8" letter-spacing="1">FUSION 360 · ANIMATED ASSEMBLY STUDY · NOT A SOURCE MODEL</text>
+            </svg>
+          </div>
+          <p class="project-copy"><strong>Mechanical CAD studies</strong><span>Parts · assembly views · fit and layout</span></p>
+        </section>
+
+        <p class="project-note">These are simplified animated studies—not project files or exact reproductions. The public GitHub profile currently has no separate IoT/CAD project repositories to pull from.</p>
+      </div>
+    </dialog>
     <p class="caption" id="caption" aria-live="polite"><strong>Find the little details.</strong> Select one of the glowing “i” markers to peek into the workshop.</p>
     <p class="footer">AEROSPACE · DESIGN · ELECTRONICS · SIMULATION</p>
   </main>
@@ -573,6 +828,9 @@
     const stage = document.getElementById("stage");
     const pauseButton = document.getElementById("pause");
     const caption = document.getElementById("caption");
+    const showcase = document.getElementById("project-showcase");
+    const cadHotspot = document.querySelector("[data-showcase-open]");
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
     const defaultCaption = '<strong>Find the little details.</strong> Select one of the glowing “i” markers to peek into the workshop.';
 
     pauseButton.addEventListener("click", () => {
@@ -581,7 +839,50 @@
       pauseButton.textContent = paused ? "Resume scene" : "Pause scene";
     });
 
+    const openShowcase = () => {
+      if (!showcase.open) {
+        showcase.showModal();
+      }
+    };
+
+    cadHotspot.addEventListener("click", openShowcase);
+    cadHotspot.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openShowcase();
+      }
+    });
+
+    document.getElementById("close-showcase").addEventListener("click", () => showcase.close());
+    showcase.addEventListener("close", () => cadHotspot.focus());
+
+    const selectTab = (selectedTab) => {
+      for (const tab of tabs) {
+        const selected = tab === selectedTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+      }
+    };
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex !== undefined) {
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          selectTab(tabs[nextIndex]);
+        }
+      });
+    }
+
     document.querySelectorAll(".hotspot").forEach((hotspot) => {
+      if (hotspot === cadHotspot) return;
       const showMessage = () => {
         caption.textContent = hotspot.dataset.message;
       };
